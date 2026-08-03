@@ -1,16 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deep Dive: The Plant Power Flow · Kronos Fusion Energy</title>
-<meta name="description" content="How 1,221 MW of fusion power becomes 486 MWe net — through the charged/neutron split, direct conversion, and the plant's own recirculating loads.">
-<link rel="canonical" href="https://kronosfusionenergy.com/learn/the-plant-power-flow-deep-dive.html">
-<meta property="og:title" content="Deep Dive: The Plant Power Flow">
-<meta property="og:description" content="How 1,221 MW of fusion power becomes 486 MWe net — through the charged/neutron split, direct conversion, and the plant's own recirculating loads.">
-<meta property="og:type" content="article">
-<meta name="robots" content="index,follow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Plant Power Flow · Kronos Fusion Energy</title>
+<meta name="description" content="How power flows through each Kronos machine: the breeder's balance from 88.7 MW fusion to net output, and the burner's flow from fusion through direct conversion and axial loss to net electric."><link rel="canonical" href="https://kronosfusionenergy.com/learn/the-plant-power-flow-deep-dive.html">
+<meta property="og:title" content="The Plant Power Flow"><meta property="og:description" content="How power flows through each Kronos machine: the breeder's balance from 88.7 MW fusion to net output, and the burner's flow from fusion through direct conversion and axial loss to net electric."><meta property="og:type" content="article"><meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deep Dive: The Plant Power Flow", "description": "How 1,221 MW of fusion power becomes 486 MWe net — through the charged/neutron split, direct conversion, and the plant's own recirculating loads.", "url": "https://kronosfusionenergy.com/learn/the-plant-power-flow-deep-dive.html", "publisher": {"@type": "Organization", "name": "Kronos Fusion Energy"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"The Plant Power Flow","description":"How power flows through each Kronos machine: the breeder's balance from 88.7 MW fusion to net output, and the burner's flow from fusion through direct conversion and axial loss to net electric.","url":"https://kronosfusionenergy.com/learn/the-plant-power-flow-deep-dive.html","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Kronos Fusion Energy Glossary","url":"https://kronosfusionenergy.com/learn"}}</script>
 <style>
 :root{
  --bg:#232C39; --text:#E7EBF2; --mut:#8FA0B8; --gold:#D4AD5C; --gold-soft:#E2C57E;
@@ -94,37 +89,33 @@ padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--li
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="https://kronosfusionenergy.com">KRONOS<span>·</span>FUSION</a>
-<nav class="top"><a href="https://kronosfusionenergy.com/learn/">Learn</a><a href="https://kronosfusionenergy.com/learn/videos.html">Watch</a><a href="https://kronosfusionenergy.com/metro-volt">MetroVolt</a><a href="https://kronosfusionenergy.com/aegis">AEGIS</a></nav>
+<nav class="top"><a href="https://kronosfusionenergy.com/learn/">Learn</a><a href="https://kronosfusionenergy.com/learn/videos.html">Watch</a><a href="https://kronosfusionenergy.com/Physics_Validation_Simulation">Live&nbsp;Sim</a><a href="https://kronosfusionenergy.com/technology">Technology</a></nav>
 </div></header>
 <main class="wrap">
-<div class="crumb"><a href="https://kronosfusionenergy.com/learn/">Learn</a> &rsaquo; Comparisons &amp; deep-dives</div>
-<div class="kicker">Deep-dive</div>
-<h1>Deep Dive: The Plant Power Flow</h1>
-<p class="lede">How 1,221 MW of fusion power becomes 486 MWe net — through the charged/neutron split, direct conversion, and the plant's own recirculating loads.</p>
-<dl class="kf"><div class="row"><dt>Fusion power</dt><dd>1,221 MW (frozen Mode-D point)</dd></div><div class="row"><dt>Neutron fraction</dt><dd>7.70% (low-neutron)</dd></div><div class="row"><dt>Recirculating</dt><dd>Heating (62 MW CD), magnets, cryo, BOP</dd></div><div class="row"><dt>Net electric</dt><dd>486 MWe (Q_eng 3.9, exhaust-honest)</dd></div></dl>
+<div class="crumb"><a href="https://kronosfusionenergy.com/learn/">Learn</a> &rsaquo; Comparisons & deep-dives</div>
+<div class="kicker">Deep dive · Power balance</div>
+<h1>The plant power flow.</h1>
+<p class="lede">Follow the watts. Each Kronos machine has a distinct power path — and both are computed in the deposited code, not asserted. Here is where the energy goes.</p>
+<dl class="kf"><div class="row"><dt>Breeder fusion power</dt><dd>88.7 MW at Q 3.424</dd></div><div class="row"><dt>Burner (Mode M)</dt><dd>Q_E 1.31 · f_n 5.44%</dd></div><div class="row"><dt>Burner net (Aegis / MetroVolt)</dt><dd>+850 / +2832 MWe</dd></div><div class="row"><dt>Both</dt><dd>Computed in the deposits</dd></div></dl>
 
-<p>Following the energy from fusion reactions to grid electricity shows where a fusion plant's performance is won
-and lost. In Kronos MetroVolt (deposited power-flow analysis S57):</p>
-<ul>
-<li><b>Fusion power</b> of 1,221 MW is produced in the plasma at the frozen near-thermal Mode-D point (the
-gated hot-ion ceiling of ≈2.41 GW is labeled history).</li>
-<li>Only <b>7.70%</b> emerges as neutrons (the <a href="./does-d-he3-produce-neutrons.html">low-neutron</a>
-advantage); the majority is charged particles and radiation.</li>
-<li><a href="./direct-energy-conversion.html">Direct energy conversion</a> captures the charged-particle and
-radiated energy at a blended efficiency, producing gross electricity without a steam cycle.</li>
-<li>The plant's own <b>recirculating loads</b> — 62 MW of current drive, the magnets, the
-<a href="./cryogenics.html">cryoplant</a>, and balance of plant — are subtracted.</li>
-<li>What remains is <b>486 MWe net</b> — 652 MWe gross less all plant loads — an engineering gain of
-Q_eng = 3.9 on the exhaust-honest ledger (the ceiling ledgers, 0.61–0.84 GWe, are labeled history).</li>
-</ul>
-<p>Minimizing recirculating power — especially via a high <a href="./bootstrap-fraction.html">bootstrap
-fraction</a> — is as important to the net number as the fusion power itself. See
-<a href="./engineering-gain.html">engineering gain</a>.</p>
-<div class="related"><h3>Related</h3><a href="./engineering-gain.html">Engineering Gain (Q_eng) &rarr;</a><a href="./direct-energy-conversion.html">Direct Energy Conversion (DEC) &rarr;</a><a href="./bootstrap-fraction.html">Bootstrap Fraction &rarr;</a><a href="./how-much-electricity-does-one-metrovolt-produce.html">How much electricity does one MetroVolt produce? &rarr;</a></div>
+<p><b>The breeder.</b> HYPERION produces 88.7 MW of fusion power at a scientific gain of Q 3.424. A fraction
+recirculates to sustain the plasma; the rest, plus the value of the bred tritium and helium-3, is the
+machine's output. The full balance — including the electron-radiation and exhaust loss terms — is in the
+<a href="./the-two-deposits.html">breeder deposit</a>.</p>
+<p><b>The burner.</b> The D–³He plasma's power splits into charged particles and a small (5.44%) neutron
+fraction. Charged power is captured partly by <a href="./direct-energy-conversion.html">direct
+conversion</a>, partly thermally; a large <b>axial loss</b> streams out the open ends and must be spread
+over the end expanders. What remains after running the machine is the net electric — which
+<a href="./how-net-power-scales-with-length.html">scales with length</a>: +850 MWe at 440 m (Aegis),
++2832 MWe at 1400 m (MetroVolt). The engineering gain that summarizes it is Q_E 1.31.</p>
+
+<div class="gap"><b>The load-bearing term</b>The burner's balance closes only if the end plugs hit the required density; the axial-loss and plug terms are where the <a href='./the-plug-density-requirement.html'>requirement</a> lives.</div>
+<div class="related"><h3>Related</h3><a href="./engineering-gain.html">Engineering gain (Q_E) &rarr;</a><a href="./the-mode-m-closing-point.html">The Mode M closing point &rarr;</a><a href="./how-net-power-scales-with-length.html">How net power scales with length &rarr;</a><a href="./direct-energy-conversion.html">Direct energy conversion &rarr;</a></div>
 </main>
 <footer><div class="wrap">
 Kronos Fusion Energy — compact, low-neutron fusion generators, engineered in the open.
-Design numbers are the MetroVolt design point; open data &amp; code: <a href="https://doi.org/10.5281/zenodo.21248916">DOI 10.5281/zenodo.21248916</a> (CC BY 4.0).
-Strategic partnerships: <a href="https://kronosfusionenergy.com/contact">kronosfusionenergy.com/contact</a>.
+Two machines: <b>HYPERION</b> (spherical-tokamak D–T breeder) and the D–³He tandem-mirror burner
+(<b>Aegis</b> / <b>MetroVolt</b>). Open data: breeder <a href="https://doi.org/10.5281/zenodo.21746157">DOI 10.5281/zenodo.21746157</a> ·
+burner <a href="https://doi.org/10.5281/zenodo.21746479">DOI 10.5281/zenodo.21746479</a> (CC BY 4.0). Run it: <a href="https://kronosfusionenergy.com/Physics_Validation_Simulation">live simulation</a>.
 </div></footer>
 </body></html>
